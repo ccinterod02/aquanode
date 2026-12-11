@@ -1,0 +1,33 @@
+aquanode test: short on valve 1 output with the channel on, case @CASE@
+.include models.lib
+.include params.inc
+.include board.lib
+XS vin ADAPTER V=12 ILIM=5
+XE vin p12 dmg vinf g1 INPUT
+XL p12 v5sys v5ana alive LOGIC
+.ic v(xl.dead)=0
+Bg gp 0 V = @VG@*V(alive)
+Rgp gp ctrl 30
+XC1 p12 ctrl vpos vneg vdet gate tptc CHANNEL RG={R10} RPD={R11} RLED={R12} RDA={R13} RDB={R14} CDET={C10}
+XQ vneg gate 0 tj @QSUB@
+XV vpos vneg VALVE RV=24 LV=50m
+Ssh vpos sh1 shc 0 SWSH
+Rsh sh1 sh2 @RSH@
+Lsh sh2 vneg @LSH@
+.model SWSH SW(Ron=1m Roff=1e9 Vt=0.5 Vh=0.1)
+Vsh shc 0 PULSE(0 1 10m 1u 1u 100 200)
+.tran 2u @TSTOP@ 0 20u
+.control
+run
+meas tran I_PK max i(v.xq.vid) from=10m to=@TSTOP@
+meas tran T_PTC when v(tptc)=101 rise=1
+meas tran T_RESET when v(alive)=0.5 fall=1
+meas tran TJ_MAX max v(tj)
+meas tran T_TJ150 when v(tj)=150 rise=1
+meas tran T_TJ150_END when v(tj)=150 fall=1
+meas tran V12_MIN min v(p12) from=10m to=@TSTOP@
+meas tran I_END find i(v.xq.vid) at=@TEND@
+meas tran DMG_F1 max v(dmg)
+quit
+.endc
+.end

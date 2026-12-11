@@ -1,0 +1,76 @@
+(version 1)
+
+(rule "JLC: maximum drill 6.3 mm (larger is milled)"
+  (constraint hole_size (max 6.3mm)))
+
+(rule "JLC: non-plated hole >= 0.50 mm"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_size (min 0.5mm)))
+
+(rule "JLC: plated pad annular ring >= 0.15 mm (multilayer 1 oz)"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC: hole to hole between plated pads >= 0.45 mm"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.isPlated() && B.isPlated()")
+  (constraint hole_to_hole (min 0.45mm)))
+
+(rule "JLC: plated pad hole to track >= 0.28 mm"
+  (condition "A.Type == 'Pad' && A.isPlated() && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.28mm)))
+
+(rule "JLC: inner layers, plated pad hole to copper >= 0.30 mm"
+  (layer inner)
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint hole_clearance (min 0.3mm)))
+
+(rule "JLC: pad to pad of different nets >= 0.15 mm"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net")
+  (constraint clearance (min 0.15mm)))
+
+(rule "Guardrail: valve tracks >= 0.5 mm (1.1 A)"
+  (condition "A.NetClass == 'Valves'")
+  (constraint track_width (min 0.5mm)))
+
+(rule "Guardrail: 12 V input >= 1.5 mm (4.4 A)"
+  (condition "A.NetClass == 'Input12V'")
+  (constraint track_width (min 1.5mm)))
+
+(rule "Guardrail: +12V / 5 V / 3.3 V supplies >= 0.3 mm"
+  (condition "A.NetClass == 'Power'")
+  (constraint track_width (min 0.3mm)))
+
+(rule "Guardrail: GND >= 0.3 mm"
+  (condition "A.NetClass == 'GND'")
+  (constraint track_width (min 0.3mm)))
+
+(rule "Guardrail: signals and analog >= 0.15 mm"
+  (condition "A.NetClass == 'Default' || A.NetClass == 'Analog'")
+  (constraint track_width (min 0.15mm)))
+
+(rule "Exception: supplies into the TLA2528 QFN pads >= 0.25 mm"
+  (condition "(A.NetClass == 'Power' || A.NetClass == 'GND') && A.intersectsCourtyard('U4')")
+  (constraint track_width (min 0.25mm)))
+
+(rule "Guardrail: switching node SW >= 1 mm from analog"
+  (condition "A.NetName == '/SW' && (B.NetClass == 'Analog' || B.NetName == '5V_ANA')")
+  (constraint clearance (min 1mm)))
+
+(rule "Guardrail: valve lines >= 0.5 mm from the Analog class"
+  (condition "A.NetClass == 'Valves' && B.NetClass == 'Analog'")
+  (constraint clearance (min 0.5mm)))
+
+(rule "Guardrail: thermal spokes >= 0.4 mm"
+  (constraint thermal_spoke_width (min 0.4mm)))
+
+(rule "Exception: through-hole pads, 1 spoke per side"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint min_resolved_spokes 1))
+
+(rule "Exception: butted pluggable terminals"
+  (condition "A.Reference == 'J*' && B.Reference == 'J*'")
+  (constraint courtyard_clearance (min -1mm)))
+
+(rule "Exception: low SMD parts under the XIAO (8.5 mm sockets)"
+  (condition "(A.Reference == 'U3' && (B.Reference == 'U4' || B.Reference == 'U5' || B.Reference == 'C5?' || B.Reference == 'R2' || B.Reference == 'R3')) || (B.Reference == 'U3' && (A.Reference == 'U4' || A.Reference == 'U5' || A.Reference == 'C5?' || A.Reference == 'R2' || A.Reference == 'R3'))")
+  (constraint courtyard_clearance (min -1mm)))

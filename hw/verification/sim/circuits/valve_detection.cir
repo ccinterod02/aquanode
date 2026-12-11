@@ -1,0 +1,30 @@
+aquanode test: V_DET levels for the firmware, connected, cut wire and MOSFET on, 4 channels
+.include models.lib
+.include params.inc
+.include board.lib
+VA pa 0 @VLOW@
+VB pb 0 @VHIGH@
+VC pc 0 @VHIGH@
+VG gpio 0 3.1
+@BEGIN_CHANNELS
+XA@N@ pa 0 vpa@N@ vna@N@ vda@N@ ga@N@ ta@N@ CHANNEL RG={R@N@0} RPD={R@N@1} RLED={R@N@2} RDA={R@N@3} RDB={R@N@4} CDET={C@N@0}
+MA@N@ vna@N@ ga@N@ 0 AO3400A
+XVA@N@ vpa@N@ vna@N@ VALVE RV=60 LV=50m RC=2.07 LC=20u CC=2.1n
+XB@N@ pb 0 vpb@N@ vnb@N@ vdb@N@ gb@N@ tb@N@ CHANNEL RG={R@N@0} RPD={R@N@1} RLED={R@N@2} RDA={R@N@3} RDB={R@N@4} CDET={C@N@0} ILEAK=100u
+MB@N@ vnb@N@ gb@N@ 0 AO3400A
+Rw@N@ vpb@N@ vnb@N@ 100k
+XC@N@ pc gpio vpc@N@ vnc@N@ vdc@N@ gc@N@ tc@N@ CHANNEL RG={R@N@0} RPD={R@N@1} RLED={R@N@2} RDA={R@N@3} RDB={R@N@4} CDET={C@N@0}
+MC@N@ vnc@N@ gc@N@ 0 AO3400A_WC
+XVC@N@ vpc@N@ vnc@N@ VALVE RV=20 LV=50m
+@END_CHANNELS
+.control
+op
+@BEGIN_CHANNELS
+let connected@N@ = v(vda@N@)
+let cut@N@ = v(vdb@N@)
+let switched_on@N@ = v(vdc@N@)
+print connected@N@ cut@N@ switched_on@N@
+@END_CHANNELS
+quit
+.endc
+.end

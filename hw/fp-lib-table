@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "aquanode")(type "KiCad")(uri "${KIPRJMOD}/aquanode.pretty")(options "")(descr "aquanode custom footprints"))
+)

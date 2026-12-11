@@ -1,0 +1,164 @@
+(footprint "XIAO_Socket_THT"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Seeed XIAO on two 1x7 2.54mm female headers, rows 15.24mm apart; USB-C at pin 1/14 end")
+  (tags "XIAO Seeed socket header")
+
+  (property "Reference" "REF**" (at 0 -12.6 0)
+    (layer "F.SilkS")
+    (uuid "4baceeee-0aba-4057-b485-0a9a91869d4a")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "XIAO_Socket_THT" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "6607f13e-9a05-4c6a-bde9-dc9da76fad04")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "5092b096-44b8-4512-920d-65be319a7eee")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -9.2 -11.8)
+    (end 9.2 10.8)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "74c3d8fc-d87f-43c5-b7c0-03bf691e4ae5")
+  )
+
+  (fp_rect
+    (start -9 -10.6)
+    (end 9 10.6)
+    (stroke (width 0.12) (type default))
+    (fill none)
+    (layer "F.SilkS")
+    (uuid "c5171faf-321f-4151-9e7e-3416db4ea895")
+  )
+
+  (fp_rect
+    (start -8.9 -10.5)
+    (end 8.9 10.5)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "d0b493b7-2e9d-4c4f-8e46-24e7ac12e857")
+  )
+
+  (pad "1" thru_hole rect
+    (at -7.62 -7.62)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "e0729525-f604-4c4a-b2e6-403b678add97")
+  )
+
+  (pad "2" thru_hole oval
+    (at -7.62 -5.08)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "02150261-d991-4140-9f00-c773d16a1005")
+  )
+
+  (pad "3" thru_hole oval
+    (at -7.62 -2.54)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "add2959e-ca0e-4597-abda-f733c6933d56")
+  )
+
+  (pad "4" thru_hole oval
+    (at -7.62 0)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "db9615b3-2425-4d79-afbc-91370e71d611")
+  )
+
+  (pad "5" thru_hole oval
+    (at -7.62 2.54)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "689214c4-727a-42fb-9510-c6d702271683")
+  )
+
+  (pad "6" thru_hole oval
+    (at -7.62 5.08)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "e5f5553f-66a1-4171-97b8-6565abd1fcab")
+  )
+
+  (pad "7" thru_hole oval
+    (at -7.62 7.62)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "686946db-19fe-40cd-98ed-88cc1143feef")
+  )
+
+  (pad "8" thru_hole oval
+    (at 7.62 7.62)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "7b5f2a0d-6461-491f-92ee-1c05996b0f36")
+  )
+
+  (pad "9" thru_hole oval
+    (at 7.62 5.08)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "2e18f212-5a6a-49ff-884e-0f7d3d2edc9f")
+  )
+
+  (pad "10" thru_hole oval
+    (at 7.62 2.54)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "480eea7b-5a8b-424b-ad53-5e926d546305")
+  )
+
+  (pad "11" thru_hole oval
+    (at 7.62 0)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "8c7f3bb5-c28e-4142-8646-a7e9e3f4d3f4")
+  )
+
+  (pad "12" thru_hole oval
+    (at 7.62 -2.54)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "4c4bdbf3-ec99-404c-862d-ccb45edf18f3")
+  )
+
+  (pad "13" thru_hole oval
+    (at 7.62 -5.08)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "26faf2f9-bb51-43d5-a877-0a392b569638")
+  )
+
+  (pad "14" thru_hole oval
+    (at 7.62 -7.62)
+    (size 1.7 1.7)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "005442fd-3c7c-4f80-8adb-d990287cbae5")
+  )
+
+)

@@ -1,0 +1,33 @@
+aquanode test: four valves open together at 2 ms and close at 22 ms, @ILIM@ A adapter
+.include models.lib
+.include params.inc
+.include board.lib
+XS vin ADAPTER V=12 ILIM=@ILIM@
+XE vin p12 dmg vinf g1 INPUT
+XL p12 v5sys v5ana alive LOGIC IXIAO=0.15
+.ic v(xl.dead)=0
+Vcmd cmd 0 PULSE(0 1 2m 1u 1u 20m 1)
+Bg gp 0 V = 3.3*V(cmd)*V(alive)
+@BEGIN_CHANNELS
+Rgp@N@ gp ctrl@N@ 30
+XC@N@ p12 ctrl@N@ vp@N@ vn@N@ vd@N@ g@N@ t@N@ CHANNEL RG={R@N@0} RPD={R@N@1} RLED={R@N@2} RDA={R@N@3} RDB={R@N@4} CDET={C@N@0}
+XQ@N@ vn@N@ g@N@ 0 tj@N@ AO3400AT
+XV@N@ vp@N@ vn@N@ VALVE RV=20 LV=50m
+@END_CHANNELS
+.tran 1u 40m 0 5u
+.control
+run
+meas tran V12_MIN min v(p12) from=2m to=22m
+meas tran V12_ON avg v(p12) from=20m to=22m
+meas tran V12_MAX_OFF max v(p12) from=22m to=40m
+meas tran V5ANA_MIN min v(v5ana) from=1m to=40m
+meas tran V5ANA_MAX max v(v5ana) from=1m to=40m
+meas tran ALIVE_MIN min v(alive)
+meas tran I_SUPPLY_ON avg i(v.xe.xf1.vs) from=20m to=22m
+@BEGIN_CHANNELS
+meas tran I_VALVE@N@ avg i(l.xv@N@.lvv) from=20m to=22m
+meas tran VDS_PK@N@ max v(vn@N@) from=22m to=40m
+@END_CHANNELS
+quit
+.endc
+.end

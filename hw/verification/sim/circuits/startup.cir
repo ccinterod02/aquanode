@@ -1,0 +1,23 @@
+aquanode test: startup state, XIAO GPIO high impedance with a @RPU@ ohm internal pull-up, 4 channels
+.include models.lib
+.include params.inc
+.include board.lib
+V33 v33 0 3.3
+V12 p12 0 12
+@BEGIN_CHANNELS
+Rpu@N@ v33 ctrl@N@ @RPU@
+XC@N@ p12 ctrl@N@ vp@N@ vn@N@ vd@N@ g@N@ t@N@ CHANNEL RG={R@N@0} RPD={R@N@1} RLED={R@N@2} RDA={R@N@3} RDB={R@N@4} CDET={C@N@0}
+Rv@N@ vp@N@ vn@N@ 20
+Vm@N@ vn@N@ dm@N@ 0
+M@N@ dm@N@ g@N@ 0 AO3400A_SUB_MIN85
+@END_CHANNELS
+.control
+op
+@BEGIN_CHANNELS
+let vg@N@ = v(g@N@)
+let id@N@ = i(vm@N@)
+print vg@N@ id@N@
+@END_CHANNELS
+quit
+.endc
+.end

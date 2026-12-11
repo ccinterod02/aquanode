@@ -1,0 +1,30 @@
+aquanode test: IEC 61000-4-2 contact ESD of @VESD@ V on pin 3 of moisture input 1
+.include models.lib
+.include params.inc
+.include board.lib
+V12 p12 0 12
+XLDO p12 v5a L78M05
+XANA v5a ANA5V_RAIL NSENS=4
+Vesd esd 0 @VESD@
+Rch esd ga 1e9
+Cg ga 0 150p
+Sg ga ga2 sw 0 SWESD
+Rg ga2 ga3 330
+Lg ga3 pin3 0.5u
+Vsw sw 0 PULSE(0 1 1n 0.1n 0.1n 1 2)
+.model SWESD SW(Ron=0.1 Roff=1e13 Vt=0.5 Vh=0.1)
+XH1 pin3 sadc v5a MOISTURE RPD={R15} RS={R16} CF={C11}
+.tran 0.05n 4u 0 0.05n
+.control
+run
+meas tran V5A_INITIAL find v(v5a) at=0.5n
+meas tran V5A_MAX max v(v5a) from=0 to=4u
+meas tran VPIN_MAX max v(pin3) from=0 to=4u
+meas tran VPIN_MIN min v(pin3) from=0 to=4u
+meas tran VADC_MAX max v(sadc) from=0 to=4u
+meas tran VADC_MIN min v(sadc) from=0 to=4u
+meas tran IADC_MAX max i(v.xh1.vadc) from=0 to=4u
+meas tran IADC_MIN min i(v.xh1.vadc) from=0 to=4u
+quit
+.endc
+.end

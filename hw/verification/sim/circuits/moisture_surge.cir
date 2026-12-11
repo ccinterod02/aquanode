@@ -1,0 +1,20 @@
+aquanode test: 1.2/50 us surge of @VSURGE@ V with 42 ohm on pin 3 of moisture input 1
+.include models.lib
+.include params.inc
+.include board.lib
+V12 p12 0 12
+XLDO p12 v5a L78M05
+XANA v5a ANA5V_RAIL NSENS=4
+Bsg sg 0 V = @VSURGE@*1.037*(exp(-time/68.2u) - exp(-time/0.405u))
+Rsg sg pin3 42
+XH1 pin3 sadc v5a MOISTURE RPD={R15} RS={R16} CF={C11}
+.tran 10n 400u 0 20n
+.control
+run
+meas tran V5A_MAX max v(v5a)
+meas tran VPIN_MAX max v(pin3)
+meas tran VADC_MAX max v(sadc)
+meas tran IADC_MAX max i(v.xh1.vadc)
+quit
+.endc
+.end

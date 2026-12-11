@@ -1,0 +1,155 @@
+{
+ "firmware": {
+  "valves": {
+   "V1": "D3",
+   "V2": "D2",
+   "V3": "D7",
+   "V4": "D8"
+  },
+  "i2c": {
+   "SDA": "D4",
+   "SCL": "D5",
+   "tla2528_address": "0x10"
+  },
+  "adc": {
+   "AIN0": "V1_DET",
+   "AIN1": "V2_DET",
+   "AIN2": "S2",
+   "AIN3": "S1",
+   "AIN4": "S4",
+   "AIN5": "S3",
+   "AIN6": "V4_DET",
+   "AIN7": "V3_DET"
+  }
+ },
+ "pins": {
+  "U3": {
+   "1": {
+    "pin": "D0",
+    "net": "/D0_TP"
+   },
+   "2": {
+    "pin": "D1",
+    "net": "(unconnected)"
+   },
+   "3": {
+    "pin": "D2",
+    "net": "/V2_CTRL"
+   },
+   "4": {
+    "pin": "D3",
+    "net": "/V1_CTRL"
+   },
+   "5": {
+    "pin": "D4",
+    "net": "/SDA"
+   },
+   "6": {
+    "pin": "D5",
+    "net": "/SCL"
+   },
+   "7": {
+    "pin": "D6",
+    "net": "(unconnected)"
+   },
+   "8": {
+    "pin": "D7",
+    "net": "/V3_CTRL"
+   },
+   "9": {
+    "pin": "D8",
+    "net": "/V4_CTRL"
+   },
+   "10": {
+    "pin": "D9",
+    "net": "(unconnected)"
+   },
+   "11": {
+    "pin": "D10",
+    "net": "(unconnected)"
+   },
+   "12": {
+    "pin": "3V3_OUT",
+    "net": "3V3"
+   },
+   "13": {
+    "pin": "GND",
+    "net": "GND"
+   },
+   "14": {
+    "pin": "VBUS",
+    "net": "/XIAO_5V"
+   }
+  },
+  "U4": {
+   "1": {
+    "pin": "AIN2",
+    "net": "/S2_ADC"
+   },
+   "2": {
+    "pin": "AIN3",
+    "net": "/S1_ADC"
+   },
+   "3": {
+    "pin": "AIN4",
+    "net": "/S4_ADC"
+   },
+   "4": {
+    "pin": "AIN5",
+    "net": "/S3_ADC"
+   },
+   "5": {
+    "pin": "AIN6",
+    "net": "/V4_DET"
+   },
+   "6": {
+    "pin": "AIN7",
+    "net": "/V3_DET"
+   },
+   "7": {
+    "pin": "AVDD",
+    "net": "5V_ANA"
+   },
+   "8": {
+    "pin": "DECAP",
+    "net": "/DECAP"
+   },
+   "9": {
+    "pin": "GND",
+    "net": "GND"
+   },
+   "10": {
+    "pin": "DVDD",
+    "net": "3V3"
+   },
+   "11": {
+    "pin": "ADDR",
+    "net": "(unconnected)"
+   },
+   "12": {
+    "pin": "NC",
+    "net": "(unconnected)"
+   },
+   "13": {
+    "pin": "SCL",
+    "net": "/SCL"
+   },
+   "14": {
+    "pin": "SDA",
+    "net": "/SDA"
+   },
+   "15": {
+    "pin": "AIN0",
+    "net": "/V1_DET"
+   },
+   "16": {
+    "pin": "AIN1",
+    "net": "/V2_DET"
+   },
+   "17": {
+    "pin": "EP",
+    "net": "GND"
+   }
+  }
+ }
+}

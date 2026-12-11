@@ -1,0 +1,26 @@
+aquanode test: hot plug of a 12 V 5 A adapter already on, case @CASE@
+.include models.lib
+.include params.inc
+.include board.lib
+XS sout ADAPTER V=@VADAPTER@ ILIM=5
+Spl sout j1 ctl 0 SWPL
+.model SWPL SW(Ron=5m Roff=1e9 Vt=0.5 Vh=0.1)
+Vctl ctl 0 PWL(0 0 1m 0 1.0001m 1)
+XE j1 p12 dmg vinf g1 INPUT C1ESR=@ESR@
+XL p12 v5sys v5ana alive LOGIC
+.ic v(xl.dead)=0
+@BEGIN_CHANNELS
+Rdiv@N@ p12 0 {R@N@3+R@N@4}
+@END_CHANNELS
+.tran 0.1u 40m 0 0.5u
+.control
+run
+meas tran I_PK max i(v.xe.xf1.vs) from=1m to=40m
+let i2 = i(v.xe.xf1.vs)*i(v.xe.xf1.vs)
+meas tran I2T integ i2 from=1m to=40m
+meas tran DMG_F1 max v(dmg)
+meas tran V12_MAX max v(p12)
+meas tran I_TVS_MAX max i(v.xe.vtvs)
+quit
+.endc
+.end

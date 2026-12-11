@@ -1,0 +1,24 @@
+aquanode test: valve 1 turn-off, VDS peak of Q10, case @CASE@
+.include models.lib
+.include params.inc
+.include board.lib
+XS vin ADAPTER V=12 ILIM=5
+XE vin p12 dmg vinf g1 INPUT
+XL p12 v5sys v5ana alive LOGIC
+.ic v(xl.dead)=0
+Vcmd cmd 0 PWL(0 1 1m 1 1.00001m 0)
+Bg gp 0 V = 3.3*V(cmd)*V(alive)
+Rgp gp ctrl 30
+XC1 p12 ctrl vpos vneg vdet gate tptc CHANNEL RG={R10} RPD={R11} RLED={R12} RDA={R13} RDB={R14} CDET={C10}
+XQ vneg gate 0 tj AO3400AT
+XV vpos vneg VALVE RV=@RV@ LV=@LV@ RC=@RC@ LC=@LC@ CC=@CC@
+.tran 0.1u 3m 0 0.5u
+.control
+run
+meas tran ION find i(l.xv.lvv) at=0.99m
+meas tran VDS_PK max v(vneg) from=1m to=3m
+meas tran VP12_PK max v(p12) from=1m to=3m
+meas tran ID_PK max i(v.xc1.vd) from=1m to=3m
+quit
+.endc
+.end

@@ -1,0 +1,26 @@
+aquanode test: valve 1 hold PWM at @FPWM@ Hz and duty @DUTY@, case @CASE@
+.include models.lib
+.include params.inc
+.include board.lib
+XS vin ADAPTER V=12 ILIM=5
+XE vin p12 dmg vinf g1 INPUT
+XL p12 v5sys v5ana alive LOGIC
+.ic v(xl.dead)=0
+Vpwm cmd 0 PULSE(1 0 @T0@ 10n 10n {(1-@DUTY@)/@FPWM@-10n} {1/@FPWM@})
+Bg gp 0 V = 3.3*V(cmd)*V(alive)
+Rgp gp ctrl 30
+XC1 p12 ctrl vpos vneg vdet gate tptc CHANNEL RG={R10} RPD={R11} RLED={R12} RDA={R13} RDB={R14} CDET={C10}
+XQ vneg gate 0 tj AO3400AT
+XV vpos vneg VALVE RV=@RV@ LV=@LV@ RC=@RC@ LC=@LC@ CC=@CC@
+.tran 0.05u @T2@ 0 0.1u
+.control
+run
+let pq = v(vneg)*i(v.xq.vid)
+let pd = (v(vneg)-v(vpos))*i(v.xc1.vd)
+meas tran P_Q avg pq from=@T1@ to=@T2@
+meas tran P_D avg pd from=@T1@ to=@T2@
+meas tran I_HOLD avg i(l.xv.lvv) from=@T1@ to=@T2@
+meas tran VDS_PK max v(vneg) from=@T1@ to=@T2@
+quit
+.endc
+.end

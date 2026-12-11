@@ -1,0 +1,11 @@
+*.lck
+~*.lck
+*.kicad_prl
+fp-info-cache
+*-backups/
+_autosave-*
+*.bak
+.mcp-backups/
+.history/
+__pycache__/
+verification/results_*.txt

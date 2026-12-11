@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "aquanode")(type "KiCad")(uri "${KIPRJMOD}/aquanode.kicad_sym")(options "")(descr "aquanode custom symbols"))
+)

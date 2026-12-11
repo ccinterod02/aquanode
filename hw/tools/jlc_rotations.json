@@ -1,0 +1,198 @@
+{
+ "parts": {
+  "C106703": {
+   "alpha": 0,
+   "kicad_footprint": "CP_Radial_D10.0mm_P5.00mm",
+   "jlc_footprint": "CAP-TH_BD10.0-P5.00-D1.0-FD",
+   "checked": "2026-11-24"
+  },
+  "C13585": {
+   "alpha": 0,
+   "kicad_footprint": "C_1206_3216Metric",
+   "jlc_footprint": "C1206",
+   "checked": "2026-11-24"
+  },
+  "C14663": {
+   "alpha": 0,
+   "kicad_footprint": "C_0603_1608Metric",
+   "jlc_footprint": "C0603",
+   "checked": "2026-11-24"
+  },
+  "C15849": {
+   "alpha": 0,
+   "kicad_footprint": "C_0603_1608Metric",
+   "jlc_footprint": "C0603",
+   "checked": "2026-11-24"
+  },
+  "C15850": {
+   "alpha": 0,
+   "kicad_footprint": "C_0805_2012Metric",
+   "jlc_footprint": "C0805",
+   "checked": "2026-11-24"
+  },
+  "C16072": {
+   "alpha": 90,
+   "kicad_footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "jlc_footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "checked": "2026-11-24"
+  },
+  "C167828": {
+   "alpha": 0,
+   "kicad_footprint": "L_Changjiang_FNR4020S",
+   "jlc_footprint": "IND-SMD_L4.0-W4.0_FNR40XXS",
+   "checked": "2026-11-24"
+  },
+  "C17655": {
+   "alpha": 0,
+   "kicad_footprint": "R_0805_2012Metric",
+   "jlc_footprint": "R0805",
+   "checked": "2026-11-24"
+  },
+  "C19077412": {
+   "alpha": 0,
+   "kicad_footprint": "D_SOD-123",
+   "jlc_footprint": "SOD-123_L2.7-W1.6-LS3.7-RD",
+   "checked": "2026-11-24"
+  },
+  "C19077569": {
+   "alpha": 0,
+   "kicad_footprint": "DIOM5336X265N",
+   "jlc_footprint": "SMB_L4.3-W3.6-LS5.3-RD",
+   "checked": "2026-11-24"
+  },
+  "C2071056": {
+   "alpha": 90,
+   "kicad_footprint": "TSOT-23-6",
+   "jlc_footprint": "TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+   "checked": "2026-11-24"
+  },
+  "C20917": {
+   "alpha": 180,
+   "kicad_footprint": "SOT-23",
+   "jlc_footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "checked": "2026-11-24"
+  },
+  "C22438157": {
+   "alpha": 0,
+   "kicad_footprint": "XIAO_Socket_THT (column of 7 pads)",
+   "jlc_footprint": null,
+   "checked": null,
+   "note": "XS1/XS2: rotation 90 because the strips are vertical; not checked against the JLC footprint"
+  },
+  "C22775": {
+   "alpha": 0,
+   "kicad_footprint": "R_0603_1608Metric",
+   "jlc_footprint": "R0603",
+   "checked": "2026-11-24"
+  },
+  "C2286": {
+   "alpha": 0,
+   "kicad_footprint": "LED_0603_1608Metric",
+   "jlc_footprint": "LED-SMD_L1.6-W0.8-R-RD",
+   "checked": "2026-11-24"
+  },
+  "C22935": {
+   "alpha": 0,
+   "kicad_footprint": "R_0603_1608Metric",
+   "jlc_footprint": "R0603",
+   "checked": "2026-11-24"
+  },
+  "C2297": {
+   "alpha": 0,
+   "kicad_footprint": "LED_0805_2012Metric",
+   "jlc_footprint": "LED0805-R-RD",
+   "checked": "2026-11-24"
+  },
+  "C23162": {
+   "alpha": 0,
+   "kicad_footprint": "R_0603_1608Metric",
+   "jlc_footprint": "R0603",
+   "checked": "2026-11-24"
+  },
+  "C2480": {
+   "alpha": 0,
+   "kicad_footprint": "D_SMA",
+   "jlc_footprint": "SMA_L4.2-W2.6-LS5.0-RD_1",
+   "checked": "2026-11-24"
+  },
+  "C25804": {
+   "alpha": 0,
+   "kicad_footprint": "R_0603_1608Metric",
+   "jlc_footprint": "R0603",
+   "checked": "2026-11-24"
+  },
+  "C269134": {
+   "alpha": 0,
+   "kicad_footprint": "Fuse_1812_4532Metric",
+   "jlc_footprint": "R1812",
+   "checked": "2026-11-24"
+  },
+  "C28323": {
+   "alpha": 0,
+   "kicad_footprint": "C_0805_2012Metric",
+   "jlc_footprint": "C0805",
+   "checked": "2026-11-24"
+  },
+  "C2866175": {
+   "alpha": 0,
+   "kicad_footprint": "WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+   "jlc_footprint": "WQFN-16_L3.0-W3.0-P0.50-TL-EP1.7",
+   "checked": "2026-11-24"
+  },
+  "C412437": {
+   "alpha": 0,
+   "kicad_footprint": "D_SMA",
+   "jlc_footprint": "SMA_L4.4-W2.8-LS5.4-RD",
+   "checked": "2026-11-24"
+  },
+  "C4190": {
+   "alpha": 0,
+   "kicad_footprint": "R_0603_1608Metric",
+   "jlc_footprint": "R0603",
+   "checked": "2026-11-24"
+  },
+  "C441321": {
+   "alpha": 0,
+   "kicad_footprint": "KF2EDGV-3.5-2P_Vertical",
+   "jlc_footprint": "CONN-TH_P3.50_KF2EDGV-3.5-2P",
+   "checked": "2026-11-24"
+  },
+  "C441322": {
+   "alpha": 0,
+   "kicad_footprint": "KF2EDGV-3.5-3P_Vertical",
+   "jlc_footprint": "CONN-TH_3P-P3.50_KF2EDGV-3.5-3P",
+   "checked": "2026-11-24"
+  },
+  "C441343": {
+   "alpha": 0,
+   "kicad_footprint": "KF2EDGV-5.0-2P_Vertical",
+   "jlc_footprint": "CONN-TH_P5.00_KF2EDGV-5.0-2P",
+   "checked": "2026-11-24"
+  },
+  "C45783": {
+   "alpha": 0,
+   "kicad_footprint": "C_0805_2012Metric",
+   "jlc_footprint": "C0805",
+   "checked": "2026-11-24"
+  },
+  "C57525": {
+   "alpha": 0,
+   "kicad_footprint": "Fuse_1206_3216Metric",
+   "jlc_footprint": "F1206",
+   "checked": "2026-11-24"
+  },
+  "C58069": {
+   "alpha": 0,
+   "kicad_footprint": "TO-252-2",
+   "jlc_footprint": "TO-252-2_L6.5-W6.1-P4.58-LS10.0-TL",
+   "checked": "2026-11-24",
+   "center": "fab"
+  },
+  "C7420376": {
+   "alpha": 90,
+   "kicad_footprint": "SOT-23-6",
+   "jlc_footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL-1",
+   "checked": "2026-11-24"
+  }
+ }
+}

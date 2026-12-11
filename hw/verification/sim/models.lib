@@ -1,0 +1,130 @@
+.model AO3400A VDMOS(Vto=1.1 Kp=29.6 mtriode=2.84 Rd=12m Rs=3.5m Rg=3 Lambda=0.003 ksubthres=0.03
++ Cgs=580p Cgdmax=250p Cgdmin=35p A=0.4 Cjo=120p Is=1e-11 N=1.1 BV=32 IBV=250u Rb=20m TT=10n)
+.model AO3400A_MAXVT VDMOS(Vto=1.45 Kp=29.6 mtriode=2.84 Rd=15m Rs=4m Rg=4.5 Lambda=0.003 ksubthres=0.03
++ Cgs=580p Cgdmax=250p Cgdmin=35p A=0.4 Cjo=120p Is=1e-11 N=1.1 BV=32 IBV=250u Rb=20m TT=10n)
+.model AO3400A_WC VDMOS(Vto=1.45 Kp=19.2 mtriode=2.84 Rd=20m Rs=5m Rg=4.5 Lambda=0.003 ksubthres=0.03
++ Cgs=580p Cgdmax=250p Cgdmin=35p A=0.4 Cjo=120p Is=1e-11 N=1.1 BV=32 IBV=250u Rb=20m TT=10n)
+
+.subckt AO3400AT d g s tj params: TA=25
+Vid d dd 0
+M1 dd g s AO3400A
+Bp 0 tj I = max(V(dd,s),0)*max(i(Vid),0)
+Rf0 tj f0 0.3387
+Cf0 tj f0 8.857e-06
+Rf2 f0 f2 1.832
+Cf2 f0 f2 1.637e-4
+Rf3 f2 f3 2.643
+Cf3 f2 f3 1.135e-3
+Rf4 f3 f4 12.11
+Cf4 f3 f4 2.478e-3
+Rf5 f4 f5 41.84
+Cf5 f4 f5 7.171e-3
+Rf6 f5 f6 26.07
+Cf6 f5 f6 0.1151
+Rf7 f6 f7 15.05
+Cf7 f6 f7 1.993
+Rf8 f7 amb 24.69
+Cf8 f7 amb 12.15
+Vamb amb 0 {TA}
+.ends
+.subckt AO3400AT_WC d g s tj params: TA=25
+Vid d dd 0
+M1 dd g s AO3400A_WC
+Bp 0 tj I = max(V(dd,s),0)*max(i(Vid),0)
+Rf0 tj f0 0.3387
+Cf0 tj f0 8.857e-06
+Rf2 f0 f2 1.832
+Cf2 f0 f2 1.637e-4
+Rf3 f2 f3 2.643
+Cf3 f2 f3 1.135e-3
+Rf4 f3 f4 12.11
+Cf4 f3 f4 2.478e-3
+Rf5 f4 f5 41.84
+Cf5 f4 f5 7.171e-3
+Rf6 f5 f6 26.07
+Cf6 f5 f6 0.1151
+Rf7 f6 f7 15.05
+Cf7 f6 f7 1.993
+Rf8 f7 amb 24.69
+Cf8 f7 amb 12.15
+Vamb amb 0 {TA}
+.ends
+.subckt AO3400AT_MAXVT d g s tj params: TA=25
+Vid d dd 0
+M1 dd g s AO3400A_MAXVT
+Bp 0 tj I = max(V(dd,s),0)*max(i(Vid),0)
+Rf0 tj f0 0.3387
+Cf0 tj f0 8.857e-06
+Rf2 f0 f2 1.832
+Cf2 f0 f2 1.637e-4
+Rf3 f2 f3 2.643
+Cf3 f2 f3 1.135e-3
+Rf4 f3 f4 12.11
+Cf4 f3 f4 2.478e-3
+Rf5 f4 f5 41.84
+Cf5 f4 f5 7.171e-3
+Rf6 f5 f6 26.07
+Cf6 f5 f6 0.1151
+Rf7 f6 f7 15.05
+Cf7 f6 f7 1.993
+Rf8 f7 amb 24.69
+Cf8 f7 amb 12.15
+Vamb amb 0 {TA}
+.ends
+
+.model AO4407A VDMOS(pchan Vto=-2.3 Kp=22 mtriode=2.2 Rd=5.5m Rs=1.85m Rg=2.4 Lambda=0.005 ksubthres=0.05
++ Cgs=1.77n Cgdmax=900p Cgdmin=200p A=0.4 Cjo=500p Is=1e-10 N=1.1 BV=32 IBV=250u Rb=8m TT=20n)
+
+.model US1M D(Is=6e-10 N=2 Rs=0.2 Cjo=20p M=0.4 Vj=0.6 TT=100n BV=1000 IBV=5u)
+.model SS14 D(Is=1e-5 N=1.05 Rs=100m Cjo=100p M=0.5 BV=40 IBV=100u)
+.model LEDR D(Is=1e-22 N=1.6 Rs=10 BV=5 IBV=10u)
+.model LEDG D(Is=1e-30 N=1.8 Rs=10 BV=5 IBV=10u)
+.model BZT15 D(Is=1e-14 N=1 Rs=20 BV=15 IBV=5m NBV=1.2 Cjo=50p)
+.model SMBJ15A D(Is=1e-12 N=1 Rs=0.27 BV=17.6 IBV=1m NBV=1.5 Cjo=3n)
+.model SRVD D(Is=2e-13 N=1.3 Rs=3 Cjo=1p TT=5n)
+.model SRVZ D(Is=1e-14 N=1 Rs=1 BV=6.3 IBV=1m Cjo=30p)
+.subckt SRV05_LINE io vp vn
+D1 io vp SRVD
+D2 vn io SRVD
+.ends
+.subckt SRV05_RAIL vp vn
+DZ vn vp SRVZ
+.ends
+.model ADCESD D(Is=1e-15 N=1.2 Rs=50)
+
+.subckt FUSE466_5A a b dmg
+Vs a a1 0
+Bf a1 b I = V(a1,b)/(11m*10**(8*min(max(V(op),0),1)))
+Brate 0 dmg I = 10**(-pwl(log10(abs(i(Vs))+1e-6), -6,12, 0.699,8, 0.845,5, 0.952,2, 1.021,1, 1.049,0, 1.223,-1, 1.367,-2, 1.690,-3, 3.0,-5.62, 5,-9.62))*(V(op)<0.01 ? 1 : 0)*(time > 0 ? 1 : 0)
+Cd dmg 0 1
+Rd dmg 0 1e12
+Bop 0 op I = ((V(dmg) >= 1) && (V(op) < 1)) ? 1e4 : 0
+Cop op 0 1
+Rop op 0 1e12
+.ends
+
+.subckt FUSE466 a b dmg params: K=1 R0=11m
+Vs a a1 0
+Bf a1 b I = V(a1,b)/({R0}*10**(8*min(max(V(op),0),1)))
+Brate 0 dmg I = 10**(-pwl(log10(abs(i(Vs))/{K}+1e-6), -6,12, 0.699,8, 0.845,5, 0.952,2, 1.021,1, 1.049,0, 1.223,-1, 1.367,-2, 1.690,-3, 3.0,-5.62, 5,-9.62))*(V(op)<0.01 ? 1 : 0)*(time > 0 ? 1 : 0)
+Cd dmg 0 1
+Rd dmg 0 1e12
+Bop 0 op I = ((V(dmg) >= 1) && (V(op) < 1)) ? 1e4 : 0
+Cop op 0 1
+Rop op 0 1e12
+.ends
+
+.subckt PTC1812 a b t params: R0=0.13 RTH=300 CTH=0.071 TA=25
+Bi a b I = V(a,b) / ({R0}*(1+0.01*(V(t)-23))*exp(min(0.25*max(0, V(t)-101), 13)))
+Bh 0 t I = (time > 0 ? 1 : 0) * V(a,b)*V(a,b) / ({R0}*(1+0.01*(V(t)-23))*exp(min(0.25*max(0, V(t)-101), 13)))
+Cth t 0 {CTH}
+Rth t ta {RTH}
+Vta ta 0 {TA}
+.ends
+
+.model AO3400A_SUB_TYP25 VDMOS(Vto=1.327 Kp=29.6 mtriode=2.84 Rd=12m Rs=3.5m Lambda=0.003 ksubthres=0.09)
+.model AO3400A_SUB_MIN25 VDMOS(Vto=0.927 Kp=29.6 mtriode=2.84 Rd=12m Rs=3.5m Lambda=0.003 ksubthres=0.09)
+.model AO3400A_SUB_MIN85 VDMOS(Vto=0.772 Kp=29.6 mtriode=2.84 Rd=12m Rs=3.5m Lambda=0.003 ksubthres=0.108)
+
+.model DIDEAL D(Is=1e-12 N=0.01 Rs=1m)
+.model DCLAMP D(Is=1e-12 N=0.05)

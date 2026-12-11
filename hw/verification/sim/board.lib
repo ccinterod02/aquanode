@@ -1,0 +1,126 @@
+.subckt INPUT j1 p12 dmg vinf g params: C1ESR=0.1
+R5 j1 nled {R5}
+D4 nled 0 LEDG
+D5 0 nled LEDR
+XF1 j1 vinf dmg FUSE466_5A
+M1 vinf g p12 AO4407A
+R1 g 0 {R1}
+D1 g p12 BZT15
+Vtvs p12 tvk 0
+D2 0 tvk SMBJ15A
+C1 p12 c1a {C1}
+Rc1 c1a c1b {C1ESR}
+Lc1 c1b 0 15n
+C3 p12 0 {C3*0.6}
+C2 p12 0 {C2}
+C7 p12 0 {C7*0.85}
+.ends
+
+.subckt L78M05 in out
+Bld ld 0 V = max(0, min(5.0, V(in) - 2.0))
+Dld ld ld2 DIDEAL
+Vild ld2 ld3 0
+Rld ld3 out 50m
+Biq in 0 I = 5m*min(1, V(in)/7) + max(i(Vild),0)
+.ends
+
+.subckt ANA5V_RAIL v5a params: NSENS=4
+C8 v5a 0 {C8*0.7}
+C9 v5a 0 {C9}
+C50 v5a 0 {C50*0.8}
+R4 v5a 0 {R4}
+Rsens v5a 0 {5/(5m*max(NSENS,1e-3))}
+Rtla v5a 0 125k
+XZ v5a 0 SRV05_RAIL
+.ends
+
+.subckt LOGIC p12 v5sys v5ana alive params: IXIAO=0.10 NSENS=4
+Ven1 one 0 1
+Sen one en p12 0 SWEN
+Ren en 0 1Meg
+.model SWEN SW(Vt=3.28 Vh=0.22 Ron=1 Roff=1e9)
+Bbk bk 0 V = V(en) > 0.5 ? min(5.0, max(0, 0.97*V(p12) - 0.3)) : 0
+Dbk bk bk2 DIDEAL
+Vibk bk2 bk3 0
+Rbk bk3 v5sys 20m
+Bin p12 0 I = V(en) > 0.5 ? V(v5sys)*max(i(Vibk),0)/(0.85*max(V(p12),3)) : 0
+C5 v5sys 0 {(C5+C6)*0.55}
+D3 v5sys x5 SS14
+Cx5 x5 0 10u
+Bx5 x5 0 I = {IXIAO} * min(1, V(x5)/3)
+Bl33 l33 0 V = max(0, min(3.3, V(x5) - 0.25))
+Rl33 l33 v3 1
+Cv3 v3 0 10u
+C52 v3 0 {C52*0.9}
+Bctl ctl 0 V = 3 - V(v3)
+Sd1 one dead ctl 0 SWD1
+Sd2 one dead dead 0 SWD2
+.model SWD1 SW(Vt=0.3 Vh=0.01 Ron=1k Roff=1e12)
+.model SWD2 SW(Vt=0.5 Vh=0.1 Ron=1k Roff=1e12)
+Cdead dead 0 1n
+Rdead dead 0 1e9
+Balive alive 0 V = 1 - min(max((V(dead)-0.3)/0.4, 0), 1)
+XLDO p12 v5ana L78M05
+XANA v5ana ANA5V_RAIL NSENS={NSENS}
+.ends
+
+.subckt CHANNEL p12 ctrl vpos vneg vdet gate tptc params: RG=1 RPD=1 RLED=1 RDA=1 RDB=1 CDET=1p R0=0.13 CTH=0.071 TA=25 ILEAK=0
+XF p12 vpos tptc PTC1812 R0={R0} CTH={CTH} TA={TA}
+Vd vneg da 0
+D da vpos US1M
+Ileak vpos vneg {ILEAK}
+Rg ctrl gate {RG}
+Rpd gate 0 {RPD}
+Rled ctrl led {RLED}
+Vled led ledk 0
+Dled ledk 0 LEDR
+Rda vneg vdet {RDA}
+Rdb vdet 0 {RDB}
+Cdet vdet 0 {CDET}
+.ends
+
+.subckt MOISTURE pin3 sadc v5a params: RPD=1 RS=1 CF=1p
+Rpd pin3 0 {RPD}
+Rs pin3 sadc {RS}
+Cf sadc 0 {CF}
+XU5 sadc v5a 0 SRV05_LINE
+Vadc sadc ain 0
+DH ain v5a ADCESD
+DL 0 ain ADCESD
+.ends
+
+.subckt VALVE pos neg params: RV=24 LV=50m RC=1m LC=1n CC=1p
+Cc0 pos neg {CC/6}
+Rc1 pos p1 {RC/3}
+Lc1 p1 p1b {LC/3}
+Cc1 p1b neg {CC/3}
+Rc2 p1b p2 {RC/3}
+Lc2 p2 p2b {LC/3}
+Cc2 p2b neg {CC/3}
+Rc3 p2b p3 {RC/3}
+Lc3 p3 p3b {LC/3}
+Cc3 p3b neg {CC/6}
+Rvv p3b vl {RV}
+Lvv vl neg {LV}
+Rpar p3b neg 100k
+.ends
+
+.subckt ADAPTER out params: V=12 ILIM=5 COUT=1000u ESR=50m RCAB=0.13 LCAB=2u
+Iad 0 a {ILIM}
+Dcl a cl DCLAMP
+Vcl cl 0 {V}
+Co a coa {COUT}
+Rco coa 0 {ESR}
+Rcab a b {RCAB}
+Lcab b out {LCAB}
+.ends
+
+.subckt REVERSED_ADAPTER out params: V=12 ILIM=5 COUT=1000u ESR=50m RCAB=0.13 LCAB=2u
+Iad a 0 {ILIM}
+Dcl cl a DCLAMP
+Vcl cl 0 {-V}
+Co a coa {COUT}
+Rco coa 0 {ESR}
+Rcab a b {RCAB}
+Lcab b out {LCAB}
+.ends
